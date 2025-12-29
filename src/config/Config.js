@@ -12,7 +12,7 @@ import {
 } from "@google/generative-ai";
 
 const MODEL_NAME = "gemini-3-flash-preview";
-const API_KEY = "AIzaSyDzV1uPID0pEdpdz2M5TfW39SIiHVYeRsw";
+const API_KEY = "AIzaSyAUK85xsCwUynePjRfhzfF7N6Wc9CWjOtQ";
 
 async function runChat(prompt) {
   try {

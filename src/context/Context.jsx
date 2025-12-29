@@ -19,47 +19,49 @@ const ContextProvider = (props) => {
     }, 40 * index);
   };
 
+  const newChat = () =>{
+    setLoading(false);
+    setShowResult(false)
+  }
+
   const onSent = async (prompt) => {
     setResultData("");
     setLoading(true);
     setShowResult(true);
     let response;
-    if(prompt !== undefined ){
-      response = await runChat(prompt)
-      setRecentPrompt(prompt)
-    }
-    else{
-    setPrevPrompts(prev => [...prev , input]);  
-    setRecentPrompt(input);
-    response = await runChat(input)
+
+    if (prompt !== undefined) {
+      // store sidebar-clicked prompt
+      setPrevPrompts(prev => [...prev, prompt]);
+      response = await runChat(prompt);
+      setRecentPrompt(prompt);
+      
+    } else {
+      // store input prompt
+      setPrevPrompts(prev => [...prev, input]);
+      setRecentPrompt(input);
+      response = await runChat(input);
     }
 
-    // markdown → bold text 
+    // markdown → bold text (MOVED INSIDE onSent)
     let newResponse = response
-      // headings -> bold
       .replace(/^### (.*$)/gim, "<b>$1</b>")
       .replace(/^## (.*$)/gim, "<b>$1</b>")
       .replace(/^# (.*$)/gim, "<b>$1</b>")
-
-      // bold text
       .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
-
-      // remove remaining markdown
       .replace(/\*/g, "")
       .replace(/---/g, "")
       .replace(/_/g, "")
       .replace(/`/g, "")
-
-      // line breaks
       .replace(/\n{2,}/g, "<br/>")
-       .replace(/\n/g, " ");
+      .replace(/\n/g, " ");
 
     // animate word-by-word
     let newResponseArray = newResponse.split(" ");
     for (let i = 0; i < newResponseArray.length; i++) {
       delayPara(i, newResponseArray[i] + " ");
     }
-    
+
     setLoading(false);
     setInput("");
   };
@@ -74,6 +76,7 @@ const ContextProvider = (props) => {
     resultData,
     input,
     setInput,
+    newChat
   };
 
   return (
